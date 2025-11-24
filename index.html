@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student GWA Calculator</title>
+
+    <!-- PyScript -->
+    <link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css" />
+    <script type="module" src="https://pyscript.net/releases/2024.3.1/core.js"></script>
+
+<style>
+    :root {
+        --darkestblue: #0a1a2f;
+        --darkerblue: #0f2f4f;
+        --blue: #1c4c73;
+        --lightblue: #4f7da6;
+        --lightestblue: #d8e7f3;
+
+        --text-light: #f5f8fc;
+        --shadow: rgba(0, 0, 0, 0.15);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    body {
+        background: linear-gradient(135deg, var(--lightestblue), #c7d8e8);
+        font-family: "Helvetica", "Arial", sans-serif;
+        color: var(--text-light);
+        padding: 40px 10px;
+    }
+
+    .card {
+        background-color: var(--darkestblue);
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px var(--shadow);
+        max-width: 700px;
+        margin: auto;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        animation: slideIn 0.7s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px var(--shadow);
+    }
+
+    .header {
+        background: linear-gradient(135deg, var(--darkerblue), var(--blue));
+        color: var(--text-light);
+        padding: 12px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .card label {
+        font-weight: bold;
+        color: #e7eef7;
+        display: inline-block;
+        width: 40%;
+        margin-top: 14px;
+        vertical-align: middle;
+    }
+
+    .card input {
+        display: inline-block;
+        width: 55%;
+        background-color: var(--blue);
+        border: 1px solid rgba(255,255,255,0.15);
+        padding: 12px;
+        border-radius: 8px;
+        color: white;
+        margin-top: 14px;
+        font-size: 16px;
+        vertical-align: middle;
+        outline: none;
+        transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .card input:focus {
+        background-color: #2f6a96;
+        box-shadow: 0 0 8px rgba(255,255,255,0.25);
+    }
+
+    button {
+        background: linear-gradient(135deg, var(--darkerblue), var(--blue));
+        color: white;
+        width: 100%;
+        padding: 14px;
+        font-size: 18px;
+        border: none;
+        border-radius: 12px;
+        margin-top: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.2s, transform 0.1s;
+        display: block;
+    }
+
+    button:hover {
+        background-color: #2a3b4f;
+        transition : 0.3s;
+        transform: translateY(-10px) scale(1.01); }
+      @keyframes slideIn {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .gwa {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+        background-color: var(--lightblue);
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px var(--shadow);
+    }
+
+    #gwabox {
+        display: none;
+    }
+</style>
+
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="header">
+            <h2>Student GWA Calculator</h2>
+        </div>
+
+        <label>Student Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <br> 
+        <label style="margin-top: 10px;">Grade Level</label>
+        <input type="number" id="level" placeholder="Enter grade level">
+
+        <br><br>
+
+        <label>English</label>
+        <input type="number" id="num1">
+        <br> 
+        <label>Math</label>
+        <input type="number" id="num2">
+        <br> 
+        <label>Science</label>
+        <input type="number" id="num3">
+        <br> 
+        <label>Social Studies</label>
+        <input type="number" id="num4">
+        <br> 
+        <label>ICT</label>
+        <input type="number" id="num5">
+        <br>
+        <label>P.E.</label>
+        <input type="number" id="num6">
+
+        <button py-click="operation">Calculate GWA</button>
+    </div>
+    <div class="card" id="gwabox">
+     <div id="gwa" class="gwa"></div>
+    </div>
+   <script type="py" src="main.py"></script>
+</body>
+</html>
